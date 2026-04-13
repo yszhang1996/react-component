@@ -1,0 +1,179 @@
+.container {
+  background: var(--card-bg, #ffffff);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.headerCell {
+  background: var(--header-bg, #f8fafc);
+  padding: 0.875rem 1rem;
+  font-weight: 600;
+  color: var(--text-primary, #1e293b);
+  text-align: left;
+  border-bottom: 2px solid var(--border-color, #e2e8f0);
+  white-space: nowrap;
+}
+
+.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+
+.sortable:hover {
+  background: var(--hover-bg, #f1f5f9);
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sortIcon {
+  font-size: 0.75rem;
+  color: var(--primary-color, #3b82f6);
+}
+
+.row {
+  transition: background-color 0.15s;
+  border-bottom: 1px solid var(--border-color, #e2e8f0);
+}
+
+.row:hover {
+  background: var(--hover-bg, #f8fafc);
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:focus {
+  outline: 2px solid var(--primary-color, #3b82f6);
+  outline-offset: -2px;
+}
+
+.selected {
+  background: var(--selected-bg, #eff6ff);
+}
+
+.cell {
+  padding: 0.875rem 1rem;
+  color: var(--text-primary, #1e293b);
+}
+
+.checkboxCell {
+  padding: 0.875rem 1rem;
+  text-align: center;
+  width: 48px;
+}
+
+.checkboxCell input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.emptyCell {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-secondary, #64748b);
+  font-style: italic;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-color, #e2e8f0);
+  border-top-color: var(--primary-color, #3b82f6);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.pageButton {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: var(--card-bg, #ffffff);
+  color: var(--text-primary, #1e293b);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.pageButton:hover:not(:disabled) {
+  background: var(--hover-bg, #f1f5f9);
+  border-color: var(--primary-color, #3b82f6);
+}
+
+.pageButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pageButton.active {
+  background: var(--primary-color, #3b82f6);
+  border-color: var(--primary-color, #3b82f6);
+  color: white;
+}
+
+@media (max-width: 640px) {
+  .headerCell,
+  .cell {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+  }
+}
+
+[data-theme="dark"] .container {
+  --card-bg: #1e293b;
+  --header-bg: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --hover-bg: #334155;
+  --selected-bg: #1e3a5f;
+}

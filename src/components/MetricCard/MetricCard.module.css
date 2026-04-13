@@ -1,0 +1,146 @@
+.card {
+  background: var(--card-bg, #ffffff);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card[role="button"]:hover {
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+
+.card[role="button"]:focus {
+  outline: 2px solid var(--primary-color, #3b82f6);
+  outline-offset: 2px;
+}
+
+.small {
+  padding: 1rem;
+}
+
+.medium {
+  padding: 1.5rem;
+}
+
+.large {
+  padding: 2rem;
+}
+
+.animated {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary, #64748b);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.valueContainer {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary, #1e293b);
+  line-height: 1.2;
+}
+
+.small .value {
+  font-size: 1.5rem;
+}
+
+.large .value {
+  font-size: 2.5rem;
+}
+
+.unit {
+  font-size: 1rem;
+  color: var(--text-secondary, #64748b);
+  font-weight: 500;
+}
+
+.trendContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.trendUp {
+  color: var(--success-color, #10b981);
+}
+
+.trendDown {
+  color: var(--danger-color, #ef4444);
+}
+
+.trendNeutral {
+  color: var(--text-secondary, #64748b);
+}
+
+.trendIcon {
+  font-size: 1rem;
+}
+
+.changePercent {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1rem;
+  }
+
+  .value {
+    font-size: 1.5rem;
+  }
+
+  .large .value {
+    font-size: 1.75rem;
+  }
+}
+
+[data-theme="dark"] .card {
+  --card-bg: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+}
